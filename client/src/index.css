@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: #fff;
+  --color-accent: var(--accent);
+  --color-sidebar: var(--sidebar);
+}
+:root {
+  --background: #f7f7f8; --foreground: #17171c; --card: #ffffff;
+  --muted: #f1f1f4; --muted-foreground: #6b6b76; --border: #e6e6eb;
+  --primary: #4f46e5; --accent: #eef0ff; --sidebar: #fbfbfc;
+}
+.dark {
+  --background: #0e0e12; --foreground: #f2f2f5; --card: #17171e;
+  --muted: #1f1f28; --muted-foreground: #a1a1ad; --border: #26262f;
+  --primary: #818cf8; --accent: #23233a; --sidebar: #121218;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; font-family: var(--font-sans); background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+::selection { background: #c7d2fe; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.recharts-wrapper :focus { outline: none; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .35s ease both; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toastIn .25s ease both; }
+/* Achievement celebration confetti (Phase 7) */
+@keyframes confettiFall {
+  0% { opacity: 0; transform: translateY(-12px) rotate(0deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(220px) rotate(540deg); }
+}
+.confetti-piece {
+  position: absolute; top: -8px; width: 8px; height: 12px; border-radius: 2px;
+  opacity: 0; animation: confettiFall 2.4s ease-in forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece { animation: none; }
+  .fade-up, .toast-in { animation: none; }
+}
+
+/* Print report layout (Phase 5): hide app chrome, keep charts/tables,
+   avoid awkward breaks. Tailwind print: utilities handle per-element
+   hiding; this block handles page setup and global chrome. */
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; overflow: visible; }
+  body { color: #17171c; }
+  .dark { --background: #fff; --foreground: #17171c; --card: #fff; --muted: #f1f1f4;
+    --muted-foreground: #55555f; --border: #d9d9e0; --accent: #eef0ff; --sidebar: #fff; }
+  aside, header, footer, .no-print { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  .fade-up { animation: none; }
+  .print-card { break-inside: avoid; box-shadow: none !important; }
+  table { break-inside: auto; }
+  tr { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
